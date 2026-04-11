@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todos</title>
+</head>
+<body>
+  <h1>Welcome, <%= user.username %></h1>
+  <p>Email: <%= user.email %></p>
+
+  <a href="/logout">Logout</a>
+
+  <hr />
+
+  <h2>Add Todo</h2>
+  <form action="/todo/add" method="POST">
+    <input type="text" name="title" placeholder="Enter todo" />
+    <button type="submit">Add Todo</button>
+  </form>
+
+
+  <hr />
+
+
+
+  <h2>Your Todos</h2>
+
+  <% if (todos.length === 0) { %>
+    <p>No todos yet.</p>
+  <% } else { %>
+    <ul>
+      <% todos.forEach(todo => { %>
+        <li>
+          <strong><%= todo.title %></strong>
+          - <%= todo.completed ? "Completed" : "Pending" %>
+
+               <a href="/todo/edit/<%= todo._id %>">Edit</a>
+
+           <form action="/todo/toggle/<%= todo._id %>" method="POST" style="display:inline;">
+           <button type="submit">
+           <%= todo.completed ? "Mark Pending" : "Mark Complete" %>
+          </button>
+           </form>
+
+
+  <form action="/todo/delete/<%= todo._id %>" method="POST" style="display:inline;">
+  <button type="submit">Delete</button>
+  </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  
+  
+ 
+
+
+</body>
+</html>

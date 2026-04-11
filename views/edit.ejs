@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Todo</title>
+</head>
+<body>
+  <h1>Edit Todo</h1>
+
+  <form action="/todo/edit/<%= todo._id %>" method="POST">
+    <input type="text" name="title" value="<%= todo.title %>" />
+    <button type="submit">Update Todo</button>
+  </form>
+
+  <br />
+  <a href="/todo">Back to Todos</a>
+</body>
+</html>
